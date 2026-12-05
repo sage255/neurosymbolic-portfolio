@@ -14,7 +14,7 @@ Applied Neurosymbolic AI: Prolog logic simulations, OWL ontologies, and determin
 
 ### 🟪 Phase 1: Logic Fundamentals & Programming Core (Months 1–2)
 * **Module 1: Symbolic & Declarative Logic (Prolog)**
-  * [ ] Set up local SWI-Prolog environment
+  * [x] Set up local SWI-Prolog environment
   * [ ] Master facts, rules, unification, backtracking, and recursion
   * [ ] Build a state-space logic rule matrix
 * **Module 2: Programming Fundamentals (Python)**
@@ -62,12 +62,54 @@ Applied Neurosymbolic AI: Prolog logic simulations, OWL ontologies, and determin
 ## 📂 Repository Structure
 
 ```text
-agent-ontology-portfolio/
-├── 01-prolog-scene-simulator/       # Phase 1: Symbolic logic & Python integration
-├── 02-enterprise-domain-ontology/   # Phase 2: RDF/OWL models & Protégé files
-├── 03-neurosymbolic-agent-guardrails/ # Phase 4: GraphRAG & deterministic LLM guardrails
-└── notes/                           # Reference architectures, SPARQL queries, and study logs
+neurosymbolic-portfolio/
+├── README.md
+├── 01-prolog-scene-simulator/
+│   ├── README.md
+│   ├── src/                         # Reusable implementation
+│   ├── tests/                       # Logic and wrapper tests
+│   ├── examples/                    # Demonstrations and sample data
+│   └── docs/                        # Architecture notes and written explanations
+├── 02-enterprise-domain-ontology/
+│   ├── README.md
+│   ├── ontologies/                  # RDF/OWL source models
+│   ├── data/                        # Ontology examples and datasets
+│   ├── queries/                     # SPARQL queries
+│   └── docs/                        # Modeling decisions and validation results
+├── 03-neurosymbolic-agent-guardrails/
+│   ├── README.md
+│   ├── src/                         # Guardrail implementation
+│   ├── ontologies/                  # Ontologies used by the system
+│   ├── data/                        # Examples, fixtures, and evaluation data
+│   ├── tests/                       # Deterministic behavior and integration tests
+│   └── docs/                        # Architecture and evaluation documentation
+└── notes/
+    ├── README.md
+    ├── prolog/
+    ├── python/
+    ├── rdf-owl/
+    ├── graphs/
+    └── agentic-ai/
 ```
+
+The root is reserved for portfolio-wide documentation and the three milestone
+projects. Implementation code and project-specific documentation stay inside
+the corresponding project directory.
+
+Directory conventions:
+
+- `src/` contains reusable implementation code.
+- `tests/` contains behavior, unit, and integration tests.
+- `examples/` contains demonstrations and small, reviewable sample inputs.
+- `docs/` explains design decisions and records validation or evaluation results.
+- `ontologies/` contains RDF/OWL source files.
+- `data/` contains datasets and fixtures used with a project.
+- `queries/` contains reusable SPARQL or Cypher queries.
+- `notes/` contains learning notes that are not yet part of a production project.
+
+Subdirectories should be added when they have an initial artifact, rather than
+as empty folders. This keeps the repository navigable while allowing the layout
+to grow with each milestone.
 
 ---
 
