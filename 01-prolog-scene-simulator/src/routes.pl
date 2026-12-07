@@ -16,12 +16,15 @@ edge(b, end).
 edge(begin, c).
 edge(c, d).
 edge(d, end).
+edge(end, begin). % test with cycle.
 
 %! reachable(?From, ?To) is nondet.
 %
 % True when To is reachable from From by one or more edge/2 steps.
 % On backtracking, finds other paths. The same destination may be returned
 % more than once if multiple paths reach it.
+
+ :- table reachable/2.
 
 reachable(X, Y) :-
     edge(X, Y).
@@ -33,52 +36,16 @@ reachable(X, Y) :-
 %! path(?From, ?To, -Points) is nondet.
 %
 % Points is a path from From to To, including both endpoints.
-path(X, Y, [X, Y]) :-
-    edge(X, Y).
+path(From, To, Path) :-
+    path(From, To, [From], Path).
 
-path(X, Y, [X | Rest]) :-
-    edge(X, Z),
-    path(Z, Y, Rest).
+% Case 1: one step straight to To, if To is new.
+path(From, To, Visited, [From, To]) :-
+    edge(From, To),
+    \+ memberchk(To, Visited).
 
-/* Results:
-
-?- consult('routes.pl').
-true.
-
-?- edge(begin, a).
-true ;
-false.
-
-?- edge(begin, end).
-false.
-
-?- reachable(c, b).
-false.
-
-?- reachable(a, end).
-true ;
-false.
-
-?- reachable(begin, end).
-true ;
-true ;
-false.
-
-?- path(a, end).
-ERROR: Unknown procedure: path/2
-ERROR:     However, there are definitions for:
-ERROR:         path/3
-false.
-
-?- path(a, end, Path).
-Path = [a, b, end] ;
-false.
-
-?- path(begin, end, Path).
-Path = [begin, a, b, end] ;
-Path = [begin, c, d, end] ;
-false.
-
-?- 
-
-*/
+% Case 2: step to Next, if Next is new, then keep going.
+path(From, To, Visited, [From | Rest]) :-
+    edge(From, Next),
+    \+ memberchk(Next, Visited),
+    path(Next, To, [Next | Visited], Rest).

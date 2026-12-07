@@ -3,7 +3,8 @@
     "allow": [
       "Bash(git mv *)",
       "Bash(git add *)",
-      "Bash(git rm *)"
+      "Bash(git rm *)",
+      "Bash(swipl -q -g \"forall\\(path\\(begin,end,P\\),print\\(P\\)\\),nl,halt\" routes.pl)"
     ]
   }
 }
